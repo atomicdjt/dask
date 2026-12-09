@@ -1,0 +1,178 @@
+{
+  "scope": "Exact PR integer division formula and SQLite predicate simulation; not Dask integration/CI",
+  "seed": 12742,
+  "numpy": "2.3.5",
+  "sqlite": "3.46.1",
+  "counts": {
+    "cases": 2656,
+    "patched_exact_divisions": 2656,
+    "original_exact_divisions": 212,
+    "patched_sql_exact_partitions": 2656,
+    "original_sql_exact_partitions": 212,
+    "original_sql_wrong_row_multiset": 2392,
+    "rows_checked": 261778
+  },
+  "by_group": {
+    "boundary_grid": {
+      "cases": 648,
+      "patched_exact_divisions": 648,
+      "original_exact_divisions": 212,
+      "patched_sql_exact_partitions": 648,
+      "original_sql_exact_partitions": 212,
+      "original_sql_wrong_row_multiset": 384,
+      "rows_checked": 27106
+    },
+    "wide_random": {
+      "cases": 1000,
+      "patched_exact_divisions": 1000,
+      "original_exact_divisions": 0,
+      "patched_sql_exact_partitions": 1000,
+      "original_sql_exact_partitions": 0,
+      "original_sql_wrong_row_multiset": 1000,
+      "rows_checked": 117065
+    },
+    "narrow_random": {
+      "cases": 1000,
+      "patched_exact_divisions": 1000,
+      "original_exact_divisions": 0,
+      "patched_sql_exact_partitions": 1000,
+      "original_sql_exact_partitions": 0,
+      "original_sql_wrong_row_multiset": 1000,
+      "rows_checked": 116712
+    },
+    "full_range": {
+      "cases": 8,
+      "patched_exact_divisions": 8,
+      "original_exact_divisions": 0,
+      "patched_sql_exact_partitions": 8,
+      "original_sql_exact_partitions": 0,
+      "original_sql_wrong_row_multiset": 8,
+      "rows_checked": 895
+    }
+  },
+  "examples": [
+    {
+      "lo": -9223372036854775808,
+      "hi": -9223372036854775807,
+      "n": 1,
+      "old_divisions": [
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "new_divisions": [
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected_rows": 20,
+      "original_rows": 11
+    },
+    {
+      "lo": -9223372036854775808,
+      "hi": -9223372036854775807,
+      "n": 2,
+      "old_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "new_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected_rows": 22,
+      "original_rows": 14
+    },
+    {
+      "lo": -9223372036854775808,
+      "hi": -9223372036854775807,
+      "n": 3,
+      "old_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "new_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected_rows": 24,
+      "original_rows": 12
+    },
+    {
+      "lo": -9223372036854775808,
+      "hi": -9223372036854775807,
+      "n": 7,
+      "old_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "new_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected_rows": 32,
+      "original_rows": 15
+    },
+    {
+      "lo": -9223372036854775808,
+      "hi": -9223372036854775807,
+      "n": 16,
+      "old_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "new_divisions": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected_rows": 50,
+      "original_rows": 25
+    }
+  ]
+}
