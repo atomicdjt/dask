@@ -844,11 +844,13 @@ def to_csv(
         specified CSV file.
     encoding : string, default 'utf-8'
         A string representing the encoding to use in the output file.
-    mode : str, default 'w'
-        Python file mode. The default is 'w' (or 'wt'), for writing
-        a new file or overwriting an existing file in text mode. 'a'
-        (or 'at') will append to an existing file in text mode or
-        create a new file if it does not already exist. See :py:func:`open`.
+    mode : str, default 'wt'
+        File mode passed to the filesystem opener. 'wt' writes text and
+        overwrites existing output files. 'at' appends to existing files
+        or creates them. Support for other modes, such as exclusive creation
+        with 'xt', depends on the filesystem. With ``single_file=True``,
+        the first partition uses this mode and later partitions append to
+        the same file. See :py:func:`open`.
     name_function : callable, default None
         Function accepting an integer (partition index) and producing a
         string to replace the asterisk in the given filename globstring.
